@@ -1,5 +1,47 @@
 [
   {
+    "id": "D55A9442-F1E8-47AD-90DF-CFE9E920AA36",
+    "filename": "IMG_6333.HEIC",
+    "album": "2026-04-01",
+    "date_taken": "2026-04-01T17:41:30.281000+02:00",
+    "date_uploaded": "2026-04-02T06:09:47.435Z",
+    "width": 4032,
+    "height": 3024,
+    "thumb_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/D55A9442-F1E8-47AD-90DF-CFE9E920AA36_600.webp",
+    "preview_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/D55A9442-F1E8-47AD-90DF-CFE9E920AA36_1800.webp",
+    "exif": {
+      "camera": "Apple iPhone 16",
+      "lens": "iPhone 16 back dual wide camera 2.22mm f/2.2",
+      "focal_length": "2.2mm",
+      "aperture": "f/2.2",
+      "shutter_speed": "1/2770s",
+      "iso": 50,
+      "exposure_compensation": "0 EV"
+    },
+    "luminance": 35.1
+  },
+  {
+    "id": "4ED02A69-695A-45B8-9C93-878964237226",
+    "filename": "IMG_6314.HEIC",
+    "album": "2026-03-29",
+    "date_taken": "2026-03-29T17:06:20.413000+02:00",
+    "date_uploaded": "2026-04-02T06:09:46.431Z",
+    "width": 5712,
+    "height": 4284,
+    "thumb_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/4ED02A69-695A-45B8-9C93-878964237226_600.webp",
+    "preview_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/4ED02A69-695A-45B8-9C93-878964237226_1800.webp",
+    "exif": {
+      "camera": "Apple iPhone 16",
+      "lens": "iPhone 16 back dual wide camera 5.96mm f/1.6",
+      "focal_length": "6mm",
+      "aperture": "f/1.6",
+      "shutter_speed": "1/5348s",
+      "iso": 50,
+      "exposure_compensation": "0 EV"
+    },
+    "luminance": 28.2
+  },
+  {
     "id": "5168EAB8-9702-43AB-AC43-C7D72089015D",
     "filename": "IMG_6154.HEIC",
     "album": "2026-03-04",
@@ -1639,6 +1681,48 @@
       "iso": 50
     },
     "luminance": 47.9
+  },
+  {
+    "id": "68A755AC-D7C3-4A0D-BAFB-5C3A6E9CF30B",
+    "filename": "IMG_2255.JPG",
+    "album": "2023-07-22",
+    "date_taken": "2023-07-22T22:10:40+02:00",
+    "date_uploaded": "2026-04-02T06:08:12.272Z",
+    "width": 5184,
+    "height": 3456,
+    "thumb_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/68A755AC-D7C3-4A0D-BAFB-5C3A6E9CF30B_600.webp",
+    "preview_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/68A755AC-D7C3-4A0D-BAFB-5C3A6E9CF30B_1800.webp",
+    "exif": {
+      "camera": "Canon Canon EOS 600D",
+      "lens": "EF-S18-55mm f/3.5-5.6 IS II",
+      "focal_length": "18mm",
+      "aperture": "f/9",
+      "shutter_speed": "2s",
+      "iso": 2500,
+      "exposure_compensation": "0 EV"
+    },
+    "luminance": 34.1
+  },
+  {
+    "id": "15917C18-860D-43DC-A883-E15BA7C64DA8",
+    "filename": "IMG_2249.JPG",
+    "album": "2023-07-22",
+    "date_taken": "2023-07-22T20:17:41.440000+02:00",
+    "date_uploaded": "2026-04-02T06:08:10.844Z",
+    "width": 5184,
+    "height": 3456,
+    "thumb_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/15917C18-860D-43DC-A883-E15BA7C64DA8_600.webp",
+    "preview_url": "https://fxi-io-media.sos-ch-gva-2.exo.io/photos/15917C18-860D-43DC-A883-E15BA7C64DA8_1800.webp",
+    "exif": {
+      "camera": "Canon Canon EOS 600D",
+      "lens": "EF-S18-55mm f/3.5-5.6 IS II",
+      "focal_length": "55mm",
+      "aperture": "f/5.6",
+      "shutter_speed": "1/125s",
+      "iso": 100,
+      "exposure_compensation": "0 EV"
+    },
+    "luminance": 51.4
   },
   {
     "id": "B94289F9-5F51-4924-BB82-CC20BBE4290C",
