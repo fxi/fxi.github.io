@@ -8,9 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync": "node scripts/sync_projects.js",
-    "photos:sync": "node  --env-file=.env scripts/photos-sync.js",
-    "tracks:sync": "node --env-file=.env scripts/tracks-sync.js"
+    "sync:projects": "node scripts/sync_projects.js",
+    "sync:photos": "node  --env-file=.env scripts/photos-sync.js",
+    "sync:tracks": "node --env-file=.env scripts/tracks-sync.js"
   },
   "dependencies": {
     "@astrojs/mdx": "^3.1.9",
