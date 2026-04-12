@@ -15,6 +15,17 @@ export default defineConfig({
       "import.meta.env.PUBLIC_MAPTILER_KEY": JSON.stringify(
         env.MAPTILER_KEY ?? process.env.MAPTILER_KEY ?? "",
       ),
+      "import.meta.env.PUBLIC_HEATMAP_URL": JSON.stringify(
+        env.PUBLIC_HEATMAP_URL ?? process.env.PUBLIC_HEATMAP_URL ?? "",
+      ),
+    },
+    optimizeDeps: {
+      // Force Vite to pre-bundle react-dom/client so esbuild can properly
+      // resolve its conditional CJS require and expose named exports (createRoot etc.)
+      include: ["react", "react-dom", "react-dom/client"],
+      // pmtiles is a dynamic import (client-only); exclude it from pre-bundling
+      // so it doesn't perturb the rest of the dep graph
+      exclude: ["pmtiles"],
     },
   },
 });

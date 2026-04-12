@@ -1,9 +1,26 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { Download, Copy, X, Zap, Activity, Camera, ChevronLeft, ChevronRight, ExternalLink, Map as MapIcon } from "lucide-react";
+import { Download, Copy, X, Zap, Activity, Camera, ChevronLeft, ChevronRight, ExternalLink, Map as MapIcon, Eye, EyeOff } from "lucide-react";
 
 const MAPTILER_KEY = import.meta.env.PUBLIC_MAPTILER_KEY ?? "";
 const STYLE_URL = `https://api.maptiler.com/maps/01984598-44d5-70a4-b028-6ce2d6f3027a/style.json?key=${MAPTILER_KEY}`;
+const HEATMAP_URL = import.meta.env.PUBLIC_HEATMAP_URL ?? "";
+
+// Register PMTiles protocol once per page (idempotent, lazy-loaded)
+let _pmtilesRegistered = false;
+async function ensurePmtilesProtocol(mgl: any) {
+  if (_pmtilesRegistered) return;
+  const { Protocol } = await import("pmtiles");
+  const protocol = new Protocol();
+  mgl.addProtocol("pmtiles", protocol.tile.bind(protocol));
+  _pmtilesRegistered = true;
+}
+
+const HEATMAP_LAYERS = [
+  { id: "heatmap-ride",  category: "ride",  color: "#ff6b35" },
+  { id: "heatmap-walk",  category: "walk",  color: "#00c9a7" },
+  { id: "heatmap-other", category: "other", color: "#a78bfa" },
+] as const;
 
 export interface Track {
   id: string;
@@ -747,6 +764,7 @@ function RouteMap({
   const [loadedCoords, setLoadedCoords] = useState<Map<string, [number, number][]>>(new Map());
   const [hoverProgress, setHoverProgress] = useState<number | null>(null);
   const [loadingCount, setLoadingCount] = useState(0);
+  const [heatmapVisible, setHeatmapVisible] = useState(true);
 
   activeIdsRef.current = activeIds;
   tracksRef.current = tracks;
@@ -865,11 +883,35 @@ function RouteMap({
     });
     mapInstanceRef.current = map;
 
-    map.on("load", () => {
+    map.on("load", async () => {
       mapLoadedRef.current = true;
       syncTracks();
 
       const mgl = (window as any).maplibregl;
+
+      // ── Heatmap (PMTiles) ───────────────────────────────────────────────────
+      if (HEATMAP_URL) {
+        await ensurePmtilesProtocol(mgl);
+        map.addSource("heatmap", {
+          type: "vector",
+          url: `pmtiles://${HEATMAP_URL}`,
+        });
+        for (const { id, category, color } of HEATMAP_LAYERS) {
+          map.addLayer({
+            id,
+            type: "line",
+            source: "heatmap",
+            "source-layer": "heatmap",
+            filter: ["==", ["get", "category"], category],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: {
+              "line-color": color,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.8, 8, 1.5, 14, 3],
+              "line-opacity": 0.35,
+            },
+          });
+        }
+      }
 
       // Pass 1: per-track start/end dots (static — not re-created on zoom)
       dotMarkersRef.current.clear();
@@ -951,6 +993,16 @@ function RouteMap({
     syncTracks();
   }, [activeIds, syncTracks]);
 
+  // Heatmap visibility toggle
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !mapLoadedRef.current || !HEATMAP_URL) return;
+    const vis = heatmapVisible ? "visible" : "none";
+    for (const { id } of HEATMAP_LAYERS) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis);
+    }
+  }, [heatmapVisible]);
+
   // Move hover marker when progress changes
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -998,6 +1050,17 @@ function RouteMap({
           <div className="route-map-loading-dot" />
           loading
         </div>
+      )}
+      {HEATMAP_URL && (
+        <button
+          className={`route-map-heatmap-toggle${heatmapVisible ? "" : " route-map-heatmap-toggle--off"}`}
+          onClick={() => setHeatmapVisible((v) => !v)}
+          title={heatmapVisible ? "Hide heatmap" : "Show heatmap"}
+          aria-pressed={heatmapVisible}
+        >
+          {heatmapVisible ? <Eye size={14} aria-hidden /> : <EyeOff size={14} aria-hidden />}
+          heatmap
+        </button>
       )}
       {singleActive && (
         <RouteSummaryPanel

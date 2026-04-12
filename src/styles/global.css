@@ -1124,6 +1124,34 @@ body.home {
   flex-shrink: 0;
 }
 
+/* Heatmap toggle button */
+.route-map-heatmap-toggle {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--bg);
+  padding: 0.2rem 0.5rem 0.2rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid var(--fg-dim);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.route-map-heatmap-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg-muted);
+}
+.route-map-heatmap-toggle--off {
+  opacity: 0.45;
+}
+
 /* Hover marker dot */
 .route-hover-marker {
   width: 20px;

@@ -4,7 +4,7 @@ dist/
 
 
 # sub projects
-projects 
+projects/
 # archives / trash 
 _archives
 
@@ -67,3 +67,6 @@ cypress/screenshots/
 
 # Local photo originals (processed + uploaded via photos:sync)
 public/photos/
+
+# Strava activity cache (streams + metadata, rebuilt by strava:fetch)
+data/strava/
