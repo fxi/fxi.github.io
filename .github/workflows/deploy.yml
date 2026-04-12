@@ -26,6 +26,7 @@ jobs:
           node-version: 22
         env:
           MAPTILER_KEY: ${{ secrets.MAPTILER_KEY }}
+          PUBLIC_HEATMAP_URL: ${{ secrets.PUBLIC_HEATMAP_URL }}
 
   deploy:
     needs: build
