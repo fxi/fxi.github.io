@@ -1,5 +1,32 @@
 [
   {
+    "name": "binutf",
+    "description": "Draw bits, read characters: a converter and bit editor for ASCII, Latin-1 and UTF-8/16/32",
+    "tags": [
+      "tool",
+      "unicode",
+      "binary"
+    ],
+    "year_init": 2021,
+    "year_last": 2026,
+    "url": "https://fxi.io/binutf/",
+    "featured": false
+  },
+  {
+    "name": "quines",
+    "description": "Tiny web pages that draw with their own source code",
+    "tags": [
+      "quine",
+      "javascript",
+      "code golf"
+    ],
+    "year_init": 2021,
+    "year_last": 2026,
+    "repo": "https://github.com/fxi/quines",
+    "url": "https://fxi.io/quines/",
+    "featured": false
+  },
+  {
     "name": "soundtrip",
     "description": "Toy music visualizer",
     "tags": [
@@ -217,19 +244,6 @@
     "year_init": 2022,
     "year_last": 2022,
     "url": "https://fxi.io/zoomoot/",
-    "featured": false
-  },
-  {
-    "name": "binary_utf",
-    "description": "Binary to UTF-16 character explorer",
-    "tags": [
-      "tool",
-      "unicode",
-      "binary"
-    ],
-    "year_init": 2021,
-    "year_last": 2021,
-    "url": "https://fxi.io/binary_utf/",
     "featured": false
   },
   {

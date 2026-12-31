@@ -12,8 +12,8 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
-const projectsDir = resolve(__dir, 'projects');
-const outFile = resolve(__dir, 'src', 'data', 'projects.json');
+const projectsDir = resolve(__dir, '..', 'projects');
+const outFile = resolve(__dir, '..', 'src', 'data', 'projects.json');
 
 const entries = readdirSync(projectsDir, { withFileTypes: true })
   .filter(d => d.isDirectory())
